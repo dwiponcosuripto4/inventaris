@@ -13,12 +13,11 @@ return new class extends Migration
     {
         Schema::create('inventaris', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('barang_id')->constrained('barangs')->onDelete('cascade');
-            $table->string('kode_inventaris')->unique();
-            $table->string('lokasi');
-            $table->string('kondisi');
-            $table->date('tanggal_masuk');
-            $table->text('keterangan')->nullable();
+            $table->foreignId('item_id')->constrained('barangs')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->enum('type', ['in', 'out']);
+            $table->integer('quantity');
+            $table->text('note')->nullable();
             $table->timestamps();
         });
     }

@@ -31,38 +31,73 @@
                 @method('PUT')
 
                 <div>
-                    <label for="nama_barang" class="block text-sm font-bold text-slate-900 mb-2">Nama Barang</label>
-                    <input type="text" id="nama_barang" name="nama_barang"
-                        value="{{ old('nama_barang', $barang->nama_barang) }}" required
+                    <label for="code" class="block text-sm font-bold text-slate-900 mb-2">Kode Barang</label>
+                    <input type="text" id="code" name="code" value="{{ old('code', $barang->code) }}" required
                         class="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition">
                 </div>
 
                 <div>
-                    <label for="kategori" class="block text-sm font-bold text-slate-900 mb-2">Kategori</label>
-                    <input type="text" id="kategori" name="kategori" value="{{ old('kategori', $barang->kategori) }}"
-                        required
+                    <label for="name" class="block text-sm font-bold text-slate-900 mb-2">Nama Barang</label>
+                    <input type="text" id="name" name="name" value="{{ old('name', $barang->name) }}" required
                         class="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition">
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label for="merek" class="block text-sm font-bold text-slate-900 mb-2">Merek</label>
-                        <input type="text" id="merek" name="merek" value="{{ old('merek', $barang->merek) }}"
-                            required
+                        <label for="category_id" class="block text-sm font-bold text-slate-900 mb-2">Kategori</label>
+                        <select id="category_id" name="category_id" required
+                            class="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition">
+                            <option value="">-- Pilih Kategori --</option>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}"
+                                    {{ old('category_id', $barang->category_id) == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <label for="location_id" class="block text-sm font-bold text-slate-900 mb-2">Lokasi</label>
+                        <select id="location_id" name="location_id" required
+                            class="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition">
+                            <option value="">-- Pilih Lokasi --</option>
+                            @foreach ($locations as $location)
+                                <option value="{{ $location->id }}"
+                                    {{ old('location_id', $barang->location_id) == $location->id ? 'selected' : '' }}>
+                                    {{ $location->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="stock" class="block text-sm font-bold text-slate-900 mb-2">Stok</label>
+                        <input type="number" id="stock" name="stock" value="{{ old('stock', $barang->stock) }}"
+                            min="0" required
                             class="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition">
                     </div>
                     <div>
-                        <label for="tipe" class="block text-sm font-bold text-slate-900 mb-2">Tipe</label>
-                        <input type="text" id="tipe" name="tipe" value="{{ old('tipe', $barang->tipe) }}"
-                            required
+                        <label for="unit" class="block text-sm font-bold text-slate-900 mb-2">Satuan</label>
+                        <select id="unit" name="unit" required
                             class="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition">
+                            <option value="">-- Pilih Satuan --</option>
+                            <option value="pcs" {{ old('unit', $barang->unit) == 'pcs' ? 'selected' : '' }}>Pcs</option>
+                            <option value="unit" {{ old('unit', $barang->unit) == 'unit' ? 'selected' : '' }}>Unit
+                            </option>
+                            <option value="set" {{ old('unit', $barang->unit) == 'set' ? 'selected' : '' }}>Set</option>
+                            <option value="buah" {{ old('unit', $barang->unit) == 'buah' ? 'selected' : '' }}>Buah
+                            </option>
+                            <option value="box" {{ old('unit', $barang->unit) == 'box' ? 'selected' : '' }}>Box</option>
+                        </select>
                     </div>
                 </div>
 
                 <div>
-                    <label for="spesifikasi" class="block text-sm font-bold text-slate-900 mb-2">Spesifikasi</label>
-                    <textarea id="spesifikasi" name="spesifikasi" rows="4"
-                        class="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition resize-none">{{ old('spesifikasi', $barang->spesifikasi) }}</textarea>
+                    <label for="description" class="block text-sm font-bold text-slate-900 mb-2">Deskripsi</label>
+                    <textarea id="description" name="description" rows="4"
+                        class="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-200 transition resize-none">{{ old('description', $barang->description) }}</textarea>
                 </div>
 
                 <div class="flex gap-4 pt-4">

@@ -6,12 +6,22 @@
         <div class="mb-8">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                    <h2 class="text-4xl font-black text-slate-900">📋 Daftar Inventaris</h2>
-                    <p class="text-slate-600 mt-2">Kelola semua data inventaris barang Anda</p>
+                    <h2 class="text-4xl font-black text-slate-900">📋 Riwayat Transaksi Stok</h2>
+                    <p class="text-slate-600 mt-2">Kelola semua riwayat transaksi stok barang Anda</p>
                 </div>
-                <a href="{{ route('inventaris.create') }}"
-                    class="px-6 py-3 bg-gradient-to-r from-teal-500 to-teal-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:from-teal-600 hover:to-teal-700 transition duration-200">+
-                    Tambah Inventaris</a>
+                <div class="flex gap-3">
+                    <a href="{{ route('inventaris.export') }}"
+                        class="px-6 py-3 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-bold rounded-xl shadow-lg hover:shadow-xl hover:from-amber-500 hover:to-amber-600 transition duration-200 flex items-center gap-2 border-2 border-amber-300">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Download Laporan
+                    </a>
+                    <a href="{{ route('inventaris.create') }}"
+                        class="px-6 py-3 bg-gradient-to-r from-teal-500 to-teal-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:from-teal-600 hover:to-teal-700 transition duration-200">+
+                        Tambah Transaksi</a>
+                </div>
             </div>
         </div>
 
@@ -21,7 +31,7 @@
                 <div class="flex-1 relative">
                     <input type="text" name="search" value="{{ request('search') }}"
                         class="w-full px-4 py-3 pl-12 border-2 border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition duration-150"
-                        placeholder="Cari inventaris berdasarkan kode, nama barang, lokasi, atau kondisi...">
+                        placeholder="Cari transaksi berdasarkan nama barang, tipe, atau catatan...">
                     <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" fill="none"
                         stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -61,11 +71,11 @@
                     <thead>
                         <tr class="bg-gradient-to-r from-slate-900 to-slate-800 text-white">
                             <th class="px-6 py-4 text-left font-bold">No</th>
-                            <th class="px-6 py-4 text-left font-bold">Kode Inventaris</th>
+                            <th class="px-6 py-4 text-left font-bold">Tanggal</th>
                             <th class="px-6 py-4 text-left font-bold">Nama Barang</th>
-                            <th class="px-6 py-4 text-left font-bold">Lokasi</th>
-                            <th class="px-6 py-4 text-left font-bold">Kondisi</th>
-                            <th class="px-6 py-4 text-left font-bold">Tanggal Masuk</th>
+                            <th class="px-6 py-4 text-left font-bold">Tipe</th>
+                            <th class="px-6 py-4 text-left font-bold">Jumlah</th>
+                            <th class="px-6 py-4 text-left font-bold">User</th>
                             <th class="px-6 py-4 text-left font-bold">Aksi</th>
                         </tr>
                     </thead>
@@ -74,27 +84,24 @@
                             <tr class="hover:bg-slate-50 transition duration-150">
                                 <td class="px-6 py-4 text-slate-900 font-semibold">{{ $inventaris->firstItem() + $index }}
                                 </td>
-                                <td class="px-6 py-4 text-slate-900 font-medium">{{ $item->kode_inventaris }}</td>
-                                <td class="px-6 py-4 text-slate-900">{{ $item->barang->nama_barang ?? '-' }}</td>
-                                <td class="px-6 py-4"><span
-                                        class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm font-semibold">{{ $item->lokasi }}</span>
+                                <td class="px-6 py-4 text-slate-700 text-sm">
+                                    {{ $item->created_at->format('d/m/Y H:i') }}</td>
+                                <td class="px-6 py-4 text-slate-900 font-medium">{{ $item->barang->name ?? '-' }} <br>
+                                    <span class="text-xs text-slate-500">{{ $item->barang->code ?? '-' }}</span>
                                 </td>
                                 <td class="px-6 py-4">
-                                    @if ($item->kondisi == 'Baik')
+                                    @if ($item->type == 'in')
                                         <span
-                                            class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-semibold">✓
-                                            Baik</span>
-                                    @elseif($item->kondisi == 'Rusak')
-                                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm font-semibold">⚠
-                                            Rusak</span>
+                                            class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-semibold">↓
+                                            Masuk</span>
                                     @else
-                                        <span
-                                            class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-semibold">⏳
-                                            {{ $item->kondisi }}</span>
+                                        <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm font-semibold">↑
+                                            Keluar</span>
                                     @endif
                                 </td>
-                                <td class="px-6 py-4 text-slate-700 text-sm">
-                                    {{ \Carbon\Carbon::parse($item->tanggal_masuk)->format('d/m/Y') }}</td>
+                                <td class="px-6 py-4 text-slate-900 font-semibold">{{ $item->quantity }}
+                                    {{ $item->barang->unit ?? '' }}</td>
+                                <td class="px-6 py-4 text-slate-700 text-sm">{{ $item->user->name ?? '-' }}</td>
                                 <td class="px-6 py-4">
                                     <div class="flex items-center gap-2">
                                         <a href="{{ route('inventaris.edit', $item->id) }}"
@@ -105,7 +112,7 @@
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
-                                                class="px-3 py-2 bg-red-500 hover:bg-red-600 text-white font-bold rounded-lg transition duration-150"
+                                                class="px-3 py-2 bg-slate-500 hover:bg-slate-600 text-white font-bold rounded-lg transition duration-150"
                                                 onclick="return confirm('Yakin hapus inventaris ini?')"
                                                 title="Hapus">✕</button>
                                         </form>
@@ -118,11 +125,11 @@
                                     <div class="text-slate-500">
                                         @if (request('search'))
                                             <p class="text-lg font-semibold mb-2">🔍 Tidak ada hasil pencarian</p>
-                                            <p class="text-sm">Tidak ditemukan inventaris dengan kata kunci
+                                            <p class="text-sm">Tidak ditemukan transaksi dengan kata kunci
                                                 "{{ request('search') }}"</p>
                                         @else
-                                            <p class="text-lg font-semibold mb-2">📭 Tidak ada data inventaris</p>
-                                            <p class="text-sm">Mulai tambah inventaris baru untuk mengelola barang Anda</p>
+                                            <p class="text-lg font-semibold mb-2">📭 Tidak ada riwayat transaksi</p>
+                                            <p class="text-sm">Mulai tambah transaksi stok untuk mengelola barang Anda</p>
                                         @endif
                                     </div>
                                 </td>

@@ -13,11 +13,13 @@ return new class extends Migration
     {
         Schema::create('barangs', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_barang');
-            $table->string('kategori');
-            $table->string('merek');
-            $table->string('tipe');
-            $table->text('spesifikasi')->nullable();
+            $table->string('code')->unique();
+            $table->string('name');
+            $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
+            $table->foreignId('location_id')->constrained('locations')->onDelete('cascade');
+            $table->integer('stock')->default(0);
+            $table->string('unit');
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }

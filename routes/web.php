@@ -30,9 +30,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
 });
 
 // Halaman dashboard setelah login
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware('auth');
+Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
 
 
 // Logout
@@ -41,3 +41,11 @@ Route::post('/logout', [App\Http\Controllers\AuthController::class, 'logout'])->
 // Resource route untuk Barang dan Inventaris
 Route::resource('barangs', App\Http\Controllers\BarangController::class)->middleware('auth');
 Route::resource('inventaris', App\Http\Controllers\InventarisController::class)->middleware('auth');
+
+// Export routes
+Route::get('/barangs-export', [App\Http\Controllers\BarangController::class, 'export'])
+    ->middleware('auth')
+    ->name('barangs.export');
+Route::get('/inventaris-export', [App\Http\Controllers\InventarisController::class, 'export'])
+    ->middleware('auth')
+    ->name('inventaris.export');

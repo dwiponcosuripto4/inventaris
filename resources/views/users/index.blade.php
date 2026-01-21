@@ -20,7 +20,7 @@
 
         <!-- Alert Messages -->
         @if (session('success'))
-            <div class="mb-6 p-4 bg-green-50 border-l-4 border-green-500 text-green-700 rounded-lg shadow-sm">
+            <div class="mb-6 p-4 bg-teal-50 border-l-4 border-teal-500 text-teal-700 rounded-lg shadow-sm">
                 <div class="flex items-center">
                     <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd"
@@ -105,7 +105,7 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
                                     <div class="flex justify-center space-x-2">
                                         <a href="{{ route('users.edit', $user->id) }}"
-                                            class="inline-flex items-center px-3 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition duration-150 shadow-sm hover:shadow-md">
+                                            class="inline-flex items-center px-3 py-2 bg-amber-400 hover:bg-amber-500 text-slate-900 rounded-lg transition duration-150 shadow-sm hover:shadow-md">
                                             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor"
                                                 viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -120,7 +120,7 @@
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit"
-                                                    class="inline-flex items-center px-3 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition duration-150 shadow-sm hover:shadow-md">
+                                                    class="inline-flex items-center px-3 py-2 bg-slate-500 hover:bg-slate-600 text-white rounded-lg transition duration-150 shadow-sm hover:shadow-md">
                                                     <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor"
                                                         viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round"

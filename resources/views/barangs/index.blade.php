@@ -9,9 +9,19 @@
                     <h2 class="text-4xl font-black text-slate-900">📦 Daftar Barang</h2>
                     <p class="text-slate-600 mt-2">Kelola semua barang inventaris Anda</p>
                 </div>
-                <a href="{{ route('barangs.create') }}"
-                    class="px-6 py-3 bg-gradient-to-r from-teal-500 to-teal-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:from-teal-600 hover:to-teal-700 transition duration-200">+
-                    Tambah Barang</a>
+                <div class="flex gap-3">
+                    <a href="{{ route('barangs.export') }}"
+                        class="px-6 py-3 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-bold rounded-xl shadow-lg hover:shadow-xl hover:from-amber-500 hover:to-amber-600 transition duration-200 flex items-center gap-2 border-2 border-amber-300">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Download Laporan
+                    </a>
+                    <a href="{{ route('barangs.create') }}"
+                        class="px-6 py-3 bg-gradient-to-r from-teal-500 to-teal-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:from-teal-600 hover:to-teal-700 transition duration-200">+
+                        Tambah Barang</a>
+                </div>
             </div>
         </div>
 
@@ -21,7 +31,7 @@
                 <div class="flex-1 relative">
                     <input type="text" name="search" value="{{ request('search') }}"
                         class="w-full px-4 py-3 pl-12 border-2 border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent transition duration-150"
-                        placeholder="Cari barang berdasarkan nama, kategori, merek, tipe, atau spesifikasi...">
+                        placeholder="Cari barang berdasarkan kode, nama, kategori, lokasi, atau deskripsi...">
                     <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" fill="none"
                         stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -61,11 +71,11 @@
                     <thead>
                         <tr class="bg-gradient-to-r from-slate-900 to-slate-800 text-white">
                             <th class="px-6 py-4 text-left font-bold">No</th>
+                            <th class="px-6 py-4 text-left font-bold">Kode</th>
                             <th class="px-6 py-4 text-left font-bold">Nama Barang</th>
                             <th class="px-6 py-4 text-left font-bold">Kategori</th>
-                            <th class="px-6 py-4 text-left font-bold">Merek</th>
-                            <th class="px-6 py-4 text-left font-bold">Tipe</th>
-                            <th class="px-6 py-4 text-left font-bold">Spesifikasi</th>
+                            <th class="px-6 py-4 text-left font-bold">Lokasi</th>
+                            <th class="px-6 py-4 text-left font-bold">Stok</th>
                             <th class="px-6 py-4 text-left font-bold">Aksi</th>
                         </tr>
                     </thead>
@@ -73,14 +83,16 @@
                         @forelse($barangs as $index => $barang)
                             <tr class="hover:bg-slate-50 transition duration-150">
                                 <td class="px-6 py-4 text-slate-900 font-semibold">{{ $barangs->firstItem() + $index }}</td>
-                                <td class="px-6 py-4 text-slate-900 font-medium">{{ $barang->nama_barang }}</td>
+                                <td class="px-6 py-4 text-slate-900 font-mono font-medium">{{ $barang->code }}</td>
+                                <td class="px-6 py-4 text-slate-900 font-medium">{{ $barang->name }}</td>
                                 <td class="px-6 py-4"><span
-                                        class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm font-semibold">{{ $barang->kategori }}</span>
+                                        class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm font-semibold">{{ $barang->category->name ?? '-' }}</span>
                                 </td>
-                                <td class="px-6 py-4 text-slate-700">{{ $barang->merek }}</td>
-                                <td class="px-6 py-4 text-slate-700">{{ $barang->tipe }}</td>
-                                <td class="px-6 py-4 text-slate-700 text-sm">{{ Str::limit($barang->spesifikasi, 30) }}
+                                <td class="px-6 py-4"><span
+                                        class="px-3 py-1 bg-slate-100 text-slate-800 rounded-full text-sm font-semibold">{{ $barang->location->name ?? '-' }}</span>
                                 </td>
+                                <td class="px-6 py-4 text-slate-700 font-semibold">{{ $barang->stock }}
+                                    {{ $barang->unit }}</td>
                                 <td class="px-6 py-4">
                                     <div class="flex items-center gap-2">
                                         <a href="{{ route('barangs.edit', $barang->id) }}"
@@ -91,7 +103,7 @@
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
-                                                class="px-3 py-2 bg-red-500 hover:bg-red-600 text-white font-bold rounded-lg transition duration-150"
+                                                class="px-3 py-2 bg-slate-500 hover:bg-slate-600 text-white font-bold rounded-lg transition duration-150"
                                                 onclick="return confirm('Yakin hapus barang ini?')"
                                                 title="Hapus">✕</button>
                                         </form>

@@ -19,42 +19,29 @@ class BarangFactory extends Factory
      */
     public function definition(): array
     {
-        $kategori = $this->faker->randomElement([
-            'Elektronik',
-            'Furniture',
-            'Komputer',
-            'Peralatan Kantor',
-            'Kendaraan',
-            'Peralatan Lab',
-        ]);
-
-        $namaBarang = [
-            'Elektronik' => ['TV LED', 'AC', 'Kipas Angin', 'Speaker', 'Proyektor'],
-            'Furniture' => ['Meja Kerja', 'Kursi Kantor', 'Lemari Arsip', 'Rak Buku', 'Sofa'],
-            'Komputer' => ['Laptop', 'Desktop PC', 'Monitor', 'Keyboard', 'Mouse', 'Printer'],
-            'Peralatan Kantor' => ['Telepon', 'Mesin Fax', 'Scanner', 'Penghancur Kertas', 'Whiteboard'],
-            'Kendaraan' => ['Mobil', 'Motor', 'Sepeda', 'Truk'],
-            'Peralatan Lab' => ['Mikroskop', 'Alat Ukur', 'Peralatan Kimia', 'Centrifuge'],
-        ];
-
-        $merek = [
-            'Elektronik' => ['Samsung', 'LG', 'Sharp', 'Panasonic', 'Sony'],
-            'Furniture' => ['IKEA', 'Olympic', 'Informa', 'Funika', 'Pro Design'],
-            'Komputer' => ['Dell', 'HP', 'Lenovo', 'Asus', 'Acer', 'Apple'],
-            'Peralatan Kantor' => ['Canon', 'Epson', 'Brother', 'Xerox', 'Panasonic'],
-            'Kendaraan' => ['Toyota', 'Honda', 'Yamaha', 'Suzuki', 'Mitsubishi'],
-            'Peralatan Lab' => ['Olympus', 'Nikon', 'Thermo Fisher', 'Sartorius'],
-        ];
-
-        $nama = $this->faker->randomElement($namaBarang[$kategori]);
-        $brand = $this->faker->randomElement($merek[$kategori]);
+        $units = ['pcs', 'unit', 'set', 'buah', 'box'];
 
         return [
-            'nama_barang' => $nama,
-            'kategori' => $kategori,
-            'merek' => $brand,
-            'tipe' => $brand . ' ' . $this->faker->bothify('??-####'),
-            'spesifikasi' => $this->faker->sentence(10),
+            'code' => 'BRG-' . fake()->unique()->numerify('######'),
+            'name' => fake()->randomElement([
+                'Laptop Dell',
+                'Printer HP',
+                'Meja Kerja',
+                'Kursi Kantor',
+                'Monitor LG',
+                'AC Sharp',
+                'Proyektor',
+                'Scanner Canon',
+                'Lemari Arsip',
+                'Whiteboard',
+                'Speaker',
+                'Keyboard Logitech'
+            ]),
+            'category_id' => fake()->numberBetween(1, 5), // Asumsi ada 5 kategori
+            'location_id' => fake()->numberBetween(1, 5), // Asumsi ada 5 lokasi
+            'stock' => fake()->numberBetween(0, 100),
+            'unit' => fake()->randomElement($units),
+            'description' => fake()->sentence(10),
         ];
     }
 }

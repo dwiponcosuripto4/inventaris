@@ -10,15 +10,27 @@ class Barang extends Model
     use HasFactory;
 
     protected $fillable = [
-        'nama_barang',
-        'kategori',
-        'merek',
-        'tipe',
-        'spesifikasi',
+        'code',
+        'name',
+        'category_id',
+        'location_id',
+        'stock',
+        'unit',
+        'description',
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function location()
+    {
+        return $this->belongsTo(Location::class);
+    }
 
     public function inventaris()
     {
-        return $this->hasMany(Inventaris::class);
+        return $this->hasMany(Inventaris::class, 'item_id');
     }
 }

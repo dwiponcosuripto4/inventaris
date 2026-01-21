@@ -14,18 +14,7 @@ class InventarisSeeder extends Seeder
      */
     public function run(): void
     {
-        // Ambil semua barang yang sudah ada
-        $barangs = Barang::all();
-
-        // Untuk setiap barang, buat 1-3 item inventaris
-        foreach ($barangs as $barang) {
-            $jumlahItem = rand(1, 3);
-
-            for ($i = 0; $i < $jumlahItem; $i++) {
-                Inventaris::factory()->create([
-                    'barang_id' => $barang->id,
-                ]);
-            }
-        }
+        // Buat 50 transaksi stock log dummy
+        Inventaris::factory()->count(50)->create();
     }
 }

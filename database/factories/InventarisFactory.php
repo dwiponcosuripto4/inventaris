@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Barang;
 use App\Models\Inventaris;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,34 +21,12 @@ class InventarisFactory extends Factory
      */
     public function definition(): array
     {
-        $lokasi = [
-            'Ruang Direktur',
-            'Ruang Manager',
-            'Ruang Staff',
-            'Ruang Meeting',
-            'Ruang Server',
-            'Gudang A',
-            'Gudang B',
-            'Laboratorium',
-            'Ruang Produksi',
-            'Kantor Pusat',
-            'Kantor Cabang',
-            'Lobby',
-            'Ruang Tunggu',
-            'Ruang IT',
-            'Ruang Finance',
-        ];
-
-        $kondisi = ['Baik', 'Rusak Ringan', 'Rusak Berat', 'Dalam Perbaikan', 'Tidak Layak'];
-        $kondisiWeighted = ['Baik', 'Baik', 'Baik', 'Baik', 'Rusak Ringan', 'Rusak Ringan', 'Rusak Berat'];
-
         return [
-            'barang_id' => Barang::factory(),
-            'kode_inventaris' => strtoupper($this->faker->bothify('INV-####-??##')),
-            'lokasi' => $this->faker->randomElement($lokasi),
-            'kondisi' => $this->faker->randomElement($kondisiWeighted),
-            'tanggal_masuk' => $this->faker->dateTimeBetween('-3 years', 'now')->format('Y-m-d'),
-            'keterangan' => $this->faker->optional(0.6)->sentence(),
+            'item_id' => fake()->numberBetween(1, 30), // Asumsi ada 30 barang
+            'user_id' => User::inRandomOrder()->first()->id ?? 1, // Ambil user yang ada
+            'type' => fake()->randomElement(['in', 'out']),
+            'quantity' => fake()->numberBetween(1, 50),
+            'note' => fake()->optional(0.6)->sentence(),
         ];
     }
 }

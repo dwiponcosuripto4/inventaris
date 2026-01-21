@@ -12,16 +12,20 @@ class Inventaris extends Model
     protected $table = 'inventaris';
 
     protected $fillable = [
-        'barang_id',
-        'kode_inventaris',
-        'lokasi',
-        'kondisi',
-        'tanggal_masuk',
-        'keterangan',
+        'item_id',
+        'user_id',
+        'type',
+        'quantity',
+        'note',
     ];
 
     public function barang()
     {
-        return $this->belongsTo(Barang::class);
+        return $this->belongsTo(Barang::class, 'item_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }
